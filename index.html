@@ -1,9 +1,9 @@
-```html
 <!doctype html>
 <html lang="en">
 <head>
 
 <meta charset="utf-8">
+<title>Desktop</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <style>
@@ -113,7 +113,7 @@ letter-spacing="2">
 
 <a href="https://docs.google.com"><img src="./svg/googledocs.svg" alt="Google Docs"></a>
 
-<a href="https://kogcyc.github.io/files/cube.html">
+<a href="https://kogcyc.github.io/files/cube.html" aria-label="Cube timer">
 <video
 src="timer15s.mp4"
 width="92"
@@ -121,15 +121,17 @@ height="92"
 autoplay
 loop
 muted
-playsinline>
+playsinline
+aria-hidden="true">
 </video>
+<span id="timerFallback" hidden>Cube timer</span>
 </a>
 
 </div>
 
 <br><br>
 
-<input type="date">
+<input type="date" aria-label="Date">
 
 <br><br>
 
@@ -153,9 +155,22 @@ S Closed
 
 <img
 src="./svg/matt.svg"
+alt="Matt"
 style="display:block;margin:auto;width:92%;max-width:350px;">
 
 <script>
+
+const timerVideo = document.querySelector("#topbar video");
+
+function showTimerFallback() {
+    timerVideo.hidden = true;
+    document.getElementById("timerFallback").hidden = false;
+}
+
+timerVideo.addEventListener("error", showTimerFallback);
+if (timerVideo.error) {
+    showTimerFallback();
+}
 
 function updateClock() {
 
@@ -195,21 +210,19 @@ setInterval(updateCalendar, 1000);
 
 </script>
 
-<input type="text" id="inputField">
-<button onclick="loadUrl()">go</button>
+<form id="railwayForm">
+    <input type="text" id="inputField" aria-label="Railway app name"
+           required pattern="[A-Za-z0-9](?:[A-Za-z0-9\-]{0,61}[A-Za-z0-9])?"
+           title="Enter a Railway app name using letters, numbers, and internal hyphens.">
+    <button type="submit">go</button>
+</form>
 
 <script>
-
-function loadUrl() {
-
-    var inputValue = document.getElementById("inputField").value;
-
-    var url = "https://" + inputValue + ".up.railway.app";
-
-    window.location.href = url;
-
-}
-
+document.getElementById("railwayForm").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const appName = document.getElementById("inputField").value;
+    window.location.href = `https://${appName}.up.railway.app`;
+});
 </script>
 
 <pre style="font-size: 2em;"><code>
@@ -247,4 +260,3 @@ sudo systemctl restart smbd
 
 </body>
 </html>
-```
